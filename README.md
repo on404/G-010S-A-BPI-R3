@@ -2,7 +2,7 @@
 
 Flashing firmware, enabling 2.5 Gbit/s and replacing the ISP's GPON module, using only a BPI-R3 running OpenWrt 25.x. No PC SFP card, media converter or serial adapter was needed.
 
-These are the exact steps that worked on one real setup, including the problems that came up on the way. Personal identifiers are replaced with placeholders (see [Placeholders](#placeholders)).
+These are the exact steps that worked on one real setup (Bezeq fiber in Israel, stick bought on AliExpress), including the problems that came up on the way. Personal identifiers are replaced with placeholders (see [Placeholders](#placeholders)).
 
 - [docs/brief.md](docs/brief.md): short summary and the problem/cause/fix table
 - [docs/session-log.md](docs/session-log.md): every step in order, with commands and results
@@ -11,12 +11,13 @@ These are the exact steps that worked on one real setup, including the problems 
 
 | Item | Value |
 | --- | --- |
-| Stick | Nokia G-010S-A, EEPROM part `3FE46541AA` |
+| ISP | Bezeq (Israel), fiber (GPON) |
+| Stick | Nokia G-010S-A, EEPROM part `3FE46541AA`, bought on AliExpress |
 | Firmware | `3FE46398BGCB22` in image1 (running, committed); `3FE46398CGCB82` kept in image0 |
 | Link speed | 2.5 Gbit/s, auto-select (`sgmii_mode 5`) |
-| GPON serial | Copied from the ISP's module (Nokia `3FE49476AB`) |
+| GPON serial | Copied from Bezeq's module (Nokia `3FE49476AB`) |
 | Router port | SFP1, network device `br-wan` |
-| SLID | Not needed: the ISP registered the stick with the serial alone (state O5) |
+| SLID | Not needed: Bezeq registered the stick with the serial alone (state O5) |
 
 ## Placeholders
 

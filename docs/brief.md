@@ -6,13 +6,13 @@ Personal identifiers are replaced with placeholders, listed in the [README](../R
 
 ## Goal
 
-Install different firmware on a Nokia G-010S-A GPON stick from a Banana Pi BPI-R3 running OpenWrt 25.x, then use the stick with the ISP.
+Install different firmware on a Nokia G-010S-A GPON stick from a Banana Pi BPI-R3 running OpenWrt 25.x, then use the stick with the ISP, Bezeq (Israel). The stick was bought on AliExpress; the ISP's own module is a Nokia `3FE49476AB`.
 
 ## Outcome
 
 - Firmware downgraded from `3FE46398CGCB82` to `3FE46398BGCB22` (image1, committed). CGCB82 kept in image0.
 - Stick set to auto 1/2.5 Gbit/s (`sgmii_mode 5`); it links at 2.5 Gbit/s with no extra commands.
-- GPON serial changed to the ISP module's serial; the ISP accepted it without a SLID.
+- GPON serial changed to the serial of Bezeq's module; Bezeq accepted it without a SLID, VLAN or other change.
 - Full backup of all 11 stick partitions saved off the router.
 
 ## What made it hard
