@@ -6,6 +6,7 @@ These are the exact steps that worked on one real setup (Bezeq fiber in Israel, 
 
 - [docs/brief.md](docs/brief.md): short summary and the problem/cause/fix table
 - [docs/session-log.md](docs/session-log.md): every step in order, with commands and results
+- [firmware/](firmware/README.md): the stick's original firmware `3FE46398CGCB82` (CGC.B82p01, 2021-03-04), not in other archives
 
 ## Result
 
@@ -147,7 +148,7 @@ ssh sfp "md5sum /tmp/image.bin"   # must match again
 
 ## Step 6: Flash image1
 
-Before: image0 ran `3FE46398CGCB82`, image1 held `3FE46398BFIB36`. Writing to image1 keeps CGCB82 as the fallback.
+Before: image0 ran `3FE46398CGCB82`, image1 held `3FE46398BFIB36`. Writing to image1 keeps CGCB82 as the fallback. A copy of CGCB82 is in [firmware/](firmware/README.md).
 
 On the stick (`ssh sfp`):
 
@@ -278,4 +279,4 @@ All worked with the existing WAN settings: no SLID, VLAN or other change was nee
 - [Linux: net: sfp: add some quirks for GPON modules](https://lkml.iu.edu/hypermail/linux/kernel/2007.2/05495.html): the `3FE46541AA` 2500base-X quirk
 - [OpenWrt wiki: BananaPi BPI-R3](https://openwrt.org/toh/sinovoip/bananapi_bpi-r3): SFP2 in br-lan, SFP1 in br-wan
 
-Use at your own risk. Firmware files belong to their owners and are not included here.
+Use at your own risk. The firmware in [firmware/](firmware/README.md) is Nokia's software; see the notice there.
