@@ -22,6 +22,8 @@ These are the exact steps that worked on one real setup (Bezeq fiber in Israel, 
 
 ## Placeholders
 
+Placeholders used across this guide and [docs/session-log.md](docs/session-log.md):
+
 | Placeholder | Meaning |
 | --- | --- |
 | `<ROUTER_IP>` | Your BPI-R3's LAN address |
@@ -72,7 +74,7 @@ This unit did not answer at `192.168.1.10`, the address in the community docs. F
 
 ```sh
 apk update
-apk add ip-full ip-bridge tcpdump-mini
+apk add ip-full ip-bridge
 bridge fdb show dev sfp2                 # the entry without "permanent" is <STICK_MAC>
 ping -6 -c 4 ff02::1%br-lan
 ip neigh show | grep -i <STICK_MAC>      # gives <STICK_LL>
@@ -100,11 +102,12 @@ ssh sfp          # password: SUGAR2A041 (factory default)
 ```
 
 - In `~/.ssh/config` a `%` must be written as `%%`.
-- One-line commands (`ssh sfp "command"`) run without the stick's full PATH. Prefix system commands: `PATH=/usr/sbin:/sbin:/usr/bin:/bin`.
-- `onu` was not found that way either. Run it in an interactive login, or as `/opt/lantiq/bin/onu`.
+- One-line commands (`ssh sfp "command"`) run without the stick's full PATH. Prefix them with `PATH=/opt/lantiq/bin:/usr/sbin:/sbin:/usr/bin:/bin` (this covers both the system tools and `onu`, which is in `/opt/lantiq/bin`), or log in interactively.
 - The web page ("GPON Home Gateway", login `adminadmin` / `ALC#FGU`) only offers Password, SLID Configuration and Factory Default: no firmware upgrade, no SSH switch.
 
 ## Step 4: Back up all partitions
+
+Each `ssh sfp` command below asks for the SSH password (`SUGAR2A041`), so expect 12 prompts in total:
 
 ```sh
 mkdir -p /tmp/sfp-backup

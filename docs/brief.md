@@ -17,7 +17,7 @@ Install different firmware on a Nokia G-010S-A GPON stick from a Banana Pi BPI-R
 
 ## What made it hard
 
-- The kernel's SFP quirk for part `3FE46541AA` makes the port come up at 2.5 Gbit/s; the stick was at 1 Gbit/s. Fixed with `ethtool` (1000base-X only, then `autoneg off`).
+- The kernel's SFP quirk for part `3FE46541AA` configures the port for 2500base-X while the stick ran at 1 Gbit/s, leaving the link down (`NO-CARRIER`). Fixed with `ethtool` (1000base-X only, then `autoneg off`).
 - The stick did not answer at the documented `192.168.1.10`. It was reached over its IPv6 link-local address, found from its MAC.
 - The stick's 2016 dropbear SSH server worked with OpenSSH 10.6 only with one exact set of old algorithms.
 - The firmware first downloaded as a GitHub web page; `curl -L` with the raw file link fixed it.
