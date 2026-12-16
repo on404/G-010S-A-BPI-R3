@@ -136,13 +136,13 @@ Do not publish these files: they contain the stick's serial and MAC.
 Use `curl -L` and the raw link. The `/blob/` page link saves a ~167 KB web page instead of the firmware, and the `/raw/` link without `-L` saves 0 bytes.
 
 ```sh
-mkdir -p /tmp/sfp-newfram && cd /tmp/sfp-newfram
+mkdir -p /tmp/sfp-firmware && cd /tmp/sfp-firmware
 curl -L -o 3FE46398BGCB22.bin "https://raw.githubusercontent.com/hwti/G-010S-A/main/firmwares/3FE46398BGCB22.bin"
 ls -l 3FE46398BGCB22.bin     # must be 6291456
 md5sum 3FE46398BGCB22.bin    # must be 40b5b3755e6b6c90ccec2cdd9cf721d7
 
 ssh sfp "df -h /tmp"
-cat /tmp/sfp-newfram/3FE46398BGCB22.bin | ssh sfp "cat > /tmp/image.bin"
+cat /tmp/sfp-firmware/3FE46398BGCB22.bin | ssh sfp "cat > /tmp/image.bin"
 ssh sfp "md5sum /tmp/image.bin"   # must match again
 ```
 

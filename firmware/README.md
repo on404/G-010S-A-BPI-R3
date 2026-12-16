@@ -23,7 +23,7 @@ It is newer than every image in the [hwti/G-010S-A](https://github.com/hwti/G-01
 
 Before publishing, the raw image and all 515 files in its root filesystem were scanned for the source stick's MAC address and GPON serial numbers, as text and as raw bytes. None were found: the stick's identity lives in the separate `ri` partition (mtd8), which is not published here.
 
-## Behaviour seen with this firmware
+## Behavior seen with this firmware
 
 - No reply at the documented `192.168.1.10`; reachable over its IPv6 link-local address.
 - SSH (dropbear 2016.74) works only with `diffie-hellman-group1-sha1`, `ssh-rsa`, `aes128-cbc`, `hmac-sha1`.

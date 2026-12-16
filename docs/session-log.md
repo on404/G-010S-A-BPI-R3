@@ -8,7 +8,7 @@ Every step of the session in the order it happened, from the first question to a
 | 2 | First flashing guide written | Assumed IP `192.168.1.10` (later proved wrong for this unit) |
 | 3 | Asked for a route with no firmware file on the PC | Router-only section added (download on the router, copy to the stick) |
 | 4 | Asked the assistant to send the firmware | `3FE46398BGCB22.bin` from hwti/G-010S-A: 6291456 bytes, MD5 `40b5b3755e6b6c90ccec2cdd9cf721d7` |
-| 5 | Could not open README.md on GitHub | README sent and summarised, including `sgmii_mode 5` |
+| 5 | Could not open README.md on GitHub | README sent and summarized, including `sgmii_mode 5` |
 | 6 | `dmesg \| grep -i sfp` | `sfp sfp-2: module ALCATELLUCENT 3FE46541AA rev 0001 sn <VENDOR><STICK_SERIAL_HEX>` |
 | 7 | `ip link show sfp2` | `NO-CARRIER`, `state LOWERLAYERDOWN` |
 | 8 | `dmesg` link mode | `sfp2: configuring for inband/2500base-x link mode` |
