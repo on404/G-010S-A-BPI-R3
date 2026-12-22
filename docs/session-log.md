@@ -47,3 +47,17 @@ Every step of the session in the order it happened, from the first question to a
 | 41 | Stick moved to SFP1 with the fiber; `onu ploamsg` in an interactive login | `errorcode=0 curr_state=5 previous_state=4` (one-line ssh gave `onu: not found`) |
 | 42 | `ifstatus wan`, `ping 1.1.1.1`, `ping google.com` | All working |
 | 43 | Guide rewritten; brief and log written | Done |
+| 44 | Security review of the stick vs Bezeq's: `netstat -tln`, `ls /etc/init.d/`, `cat /etc/passwd` on the stick | Ports 22, 23 (telnet, no login), 80, 9000; only account `ONTUSER`. Bezeq's stick answers ping only |
+| 45 | `disable` + `stop` for telnet, thttpd, DTI agent; `killall telnetd thttpd`; `rm /etc/rc.d/S50thttpd.sh` | Only port 22 left, until reboot |
+| 46 | SSH shortcut changed to `%%br-wan`; `passwd` on the stick; stick rebooted | New host key; new password rejected, default works; all services back |
+| 47 | `mount`, `df`, `/proc/mtd`, `/proc/cmdline` | `/` read-only squashfs, `/etc` tmpfs 32 MB, no overlay: changes can't persist |
+| 48 | Search for a boot hook in `/configs` (`cfglnk.sh`, `rc.local`, `configfs.sh`, `lcfgmgr`) | None |
+| 49 | Bezeq's stick put back in SFP1 | No link |
+| 50 | Interim `ont-lock.sh` on the router (`sshpass`, cron every 5 min) | `closed 3 port(s)` within 5 min of each stick boot |
+| 51 | Stock image1 copied to the router, unpacked, services removed, own password and fixed keys set, repacked, written to image0 ([custom-firmware.md](custom-firmware.md)) | First repack 8,416 bytes too big; programs removed too; image fits |
+| 52 | `fw_setenv next_active 0`, reboot | Only port 22, own password, fixed key; `first_boot.sh` committed image0 |
+| 53 | DNS down (`rc=6`), Bezeq's stick no link (16-19 Dec) | MTU, DNS proxy restart, back to stock: no change |
+| 54 | Router power cycle with the stick inserted | Link up, DNS answers. Rule: power-cycle after every stick swap |
+| 55 | `ont-lock.sh`, `sshpass` and squashfs tools removed; `chmod 700 /mnt/data/sfp-fw` | Clean |
+| 56 | Custom firmware prepared in SFP2 without fiber, moved to SFP1 | Registered (`curr_state=5`), internet works |
+| 57 | Bezeq's stick put back in SFP1 by owner choice | The G-010S-A is the hardened spare |
