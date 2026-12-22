@@ -1,0 +1,12 @@
+# Never commit these: they hold the stick's identity, password hash or private SSH keys
+sfp-backup/
+sfp-fw/
+mtd*.bin
+fw_printenv.txt
+new-image0.bin
+image1-linux.bin
+*.sqfs
+rm.list
+root/
+*.key
+dropbear_*_host_key

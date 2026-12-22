@@ -7,6 +7,12 @@ These are the exact steps that worked on one real setup (Bezeq fiber in Israel, 
 - [docs/brief.md](docs/brief.md): short summary and the problem/cause/fix table
 - [docs/session-log.md](docs/session-log.md): every step in order, with commands and results
 - [firmware/](firmware/README.md): the stick's original firmware `3FE46398CGCB82` (CGC.B82p01, 2021-03-04), not in other archives
+- [docs/hardening.md](docs/hardening.md): what the stock stick exposes (telnet with no login, web, debug agent), threat model, and the hardened custom firmware
+- [docs/custom-firmware.md](docs/custom-firmware.md): every command to build, flash and switch the custom firmware, and every issue on the way
+
+## Status (19 Dec 2026)
+
+The G-010S-A ran on the fiber with stock BGCB22 (16 Dec), then with a hardened custom firmware (19 Dec). After that test, Bezeq's own stick was put back in SFP1 by owner choice; the G-010S-A is the hardened spare. See [docs/hardening.md](docs/hardening.md).
 
 ## Result
 
@@ -14,7 +20,7 @@ These are the exact steps that worked on one real setup (Bezeq fiber in Israel, 
 | --- | --- |
 | ISP | Bezeq (Israel), fiber (GPON) |
 | Stick | Nokia G-010S-A, EEPROM part `3FE46541AA`, bought on AliExpress |
-| Firmware | `3FE46398BGCB22` in image1 (running, committed); `3FE46398CGCB82` kept in image0 |
+| Firmware | `3FE46398BGCB22` in image1 (stock, kept as the way back); hardened custom image built from BGCB22 in image0 ([docs/custom-firmware.md](docs/custom-firmware.md)) |
 | Link speed | 2.5 Gbit/s, auto-select (`sgmii_mode 5`) |
 | GPON serial | Copied from Bezeq's module (Nokia `3FE49476AB`) |
 | Router port | SFP1, network device `br-wan` |
@@ -254,6 +260,23 @@ ping -c 4 google.com
 
 All worked with the existing WAN settings: no SLID, VLAN or other change was needed.
 
+**Before relying on the stick, read the next step.** The stock firmware listens on telnet (no login), web and a debug port.
+
+**Rule for every stick swap:** power-cycle the router (10 s off), wait 5 minutes, then check. The router keeps the previous stick's port mode, and the DNS chain can get stuck after many WAN drops.
+
+**A legitimate alternative to copying the serial:** ask Bezeq to activate the stick with its own serial. Activation is done through customer service or a technician and needs an approved device's serial; Bezeq approves the G-010S-A only with firmware `3FE47111AGAA92` or `3FE46398BGCB22` ([ftth-il](https://github.com/yuvadm/ftth-il/)).
+
+## Step 10: Harden the stick
+
+The stock G-010S-A listens on four ports: SSH 22 (public default password), telnet 23 (`telnetd -l /bin/ash`, no login at all), web 80 (public default login) and a GPON debug agent on 9000. Bezeq's own stick answers only ping.
+
+Changes made on the running stick are lost at every reboot: `/` is a read-only squashfs and `/etc` is a RAM disk rebuilt at boot. The fix is a custom image: BGCB22 with the three services removed (boot links and programs), an own password and fixed SSH host keys, written to the spare slot.
+
+- Why, threat model, lock-out risk and checks: [docs/hardening.md](docs/hardening.md)
+- Every command: [docs/custom-firmware.md](docs/custom-firmware.md)
+
+**Warning:** after the new image boots, Nokia's `first_boot.sh` commits it. A wrong password then locks you out, because going back needs a login. Enable the serial console first (see hardening.md, section 7). The custom image is not covered by Bezeq's approval.
+
 ## Rollback and troubleshooting
 
 **Fastest rollback:** put the ISP module back in SFP1. It is never changed.
@@ -271,6 +294,9 @@ All worked with the existing WAN settings: no SLID, VLAN or other change was nee
 | `fw_printenv` or `onu`: not found | Add the PATH, or log in interactively |
 | `-ash: can't open wan` | A `<placeholder>` was typed literally |
 | Wrong firmware MD5 | Use `curl -L` with the raw.githubusercontent.com link |
+| Stick changes (password, services) gone after reboot | By design: `/etc` is in RAM. Use the custom firmware (Step 10) |
+| Bezeq's stick back in SFP1: `Link detected: no` | Router kept the 2.5 Gbit/s port mode: power-cycle the router, wait 5 min |
+| WAN up but names don't resolve (`curl` `rc=6`) | DNS chain stuck after many WAN drops: power-cycle the router |
 
 - **Old firmware back:** on the stick, `update_env_flag 0`, then `reboot`.
 - **Stick's own identity back:** set `MfrID` and `G984Serial` to the original values (Step 8 commands), or restore from `mtd8.bin`.
@@ -280,6 +306,8 @@ All worked with the existing WAN settings: no SLID, VLAN or other change was nee
 - [hwti/G-010S-A](https://github.com/hwti/G-010S-A): firmware files, logins, upgrade commands, `sgmii_mode`, serial commands
 - [hack-gpon: Nokia G-010S-A](https://hack-gpon.github.io/ont-nokia-g-010s-a/): `ritool set OperatorID 0000`, status commands
 - [Linux: net: sfp: add some quirks for GPON modules](https://lkml.iu.edu/hypermail/linux/kernel/2007.2/05495.html): the `3FE46541AA` 2500base-X quirk
+- [yuvadm/ftth-il](https://github.com/yuvadm/ftth-il/): Bezeq GPON details, approved ONTs and firmware
+- [hack-gpon mirror: Nokia G-010S-A](https://hack-gpon.pages.dev/ont-nokia-g-010s-a): flash layout, modifying firmware, serial console
 - [OpenWrt wiki: BananaPi BPI-R3](https://openwrt.org/toh/sinovoip/bananapi_bpi-r3): SFP2 in br-lan, SFP1 in br-wan
 
 Use at your own risk. The firmware in [firmware/](firmware/README.md) is Nokia's software; see the notice there.

@@ -14,6 +14,9 @@ Install different firmware on a Nokia G-010S-A GPON stick from a Banana Pi BPI-R
 - Stick set to auto 1/2.5 Gbit/s (`sgmii_mode 5`); it links at 2.5 Gbit/s with no extra commands.
 - GPON serial changed to the serial of Bezeq's module; Bezeq accepted it without a SLID, VLAN or other change.
 - Full backup of all 11 stick partitions saved off the router.
+- Security review (16 Dec): the stock stick listens on telnet with no login, web, a GPON debug agent and SSH with a public password; Bezeq's stick answers only ping. Changes on the running stick are lost at reboot (`/etc` in RAM).
+- Hardened custom firmware built on the router from BGCB22 and written to image0 (16 Dec): only SSH 22, own password, fixed host keys. Tested in service on 19 Dec ([hardening.md](hardening.md), [custom-firmware.md](custom-firmware.md)).
+- 19 Dec: Bezeq's stick put back in SFP1 by owner choice; the G-010S-A is the hardened spare.
 
 ## What made it hard
 
